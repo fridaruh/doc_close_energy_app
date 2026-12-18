@@ -1,55 +1,81 @@
-# Mintlify Starter Kit
+# Documentation site
 
-Use the starter kit to get your docs deployed and ready to customize.
+Documentation site built with [Mintlify](https://mintlify.com). Pages are written in MDX with YAML frontmatter, and the site is configured through `docs.json`.
 
-Click the green **Use this template** button at the top of this repo to copy the Mintlify starter kit. The starter kit contains examples with
+> **Note:** This repository is currently based on the Mintlify starter kit. The content pages (`index.mdx`, `quickstart.mdx`) still contain placeholder text and are meant to be replaced with the project's own documentation.
 
-- Guide pages
-- Navigation
-- Customizations
-- API reference pages
-- Use of popular components
+## Tech stack
 
-**[Follow the full quickstart guide](https://starter.mintlify.com/quickstart)**
+- [Mintlify](https://mintlify.com) — documentation platform and site generator
+- MDX pages with YAML frontmatter
+- `docs.json` — site configuration (theme, navigation, logo, navbar, footer)
+- Mintlify CLI (`mint`) for local preview
 
-## AI-assisted writing
+## Repository structure
 
-Set up your AI coding tool to work with Mintlify:
+```
+.
+├── docs.json        # Site configuration: theme, colors, navigation, navbar, footer
+├── index.mdx        # "Introduction" page
+├── quickstart.mdx   # "Quickstart" page
+├── favicon.svg      # Site favicon
+├── logo/            # Logo assets
+│   ├── light.svg    # Logo for light mode
+│   └── dark.svg     # Logo for dark mode
+├── .mintignore      # Files and directories Mintlify ignores
+├── AGENTS.md        # Instructions for AI tools working on the docs
+├── LICENSE          # MIT License
+└── README.md
+```
+
+Navigation is defined in `docs.json`. The current navigation groups the `index` and `quickstart` pages under **Getting Started**. Add new pages by creating MDX files and referencing them in `docs.json`.
+
+## Requirements
+
+- [Node.js](https://nodejs.org) (required by the Mintlify CLI, installed via npm)
+- Mintlify CLI (`mint`)
+
+## Local development
+
+Install the Mintlify CLI globally:
 
 ```bash
-npx skills add https://mintlify.com/docs
-```
-
-This command installs Mintlify's documentation skill for your configured AI tools like Claude Code, Cursor, Windsurf, and others. The skill includes component reference, writing standards, and workflow guidance.
-
-See the [AI tools guides](/ai-tools) for tool-specific setup.
-
-## Development
-
-Install the [Mintlify CLI](https://www.npmjs.com/package/mint) to preview your documentation changes locally. To install, use the following command:
-
-```
 npm i -g mint
 ```
 
-Run the following command at the root of your documentation, where your `docs.json` is located:
+Run the development server from the root of the repository (the folder that contains `docs.json`):
 
-```
+```bash
 mint dev
 ```
 
-View your local preview at `http://localhost:3000`.
+The local preview is served at `http://localhost:3000`.
 
-## Publishing changes
+If the CLI is out of date, update it:
 
-Install our GitHub app from your [dashboard](https://dashboard.mintlify.com/settings/organization/github-app) to propagate changes from your repo to your deployment. Changes are deployed to production automatically after pushing to the default branch.
+```bash
+mint update
+```
 
-## Need help?
+> **Tip:** If a page returns a 404, make sure you are running the command from a folder that contains a valid `docs.json`.
 
-### Troubleshooting
+## Editing content
 
-- If your dev environment isn't running: Run `mint update` to ensure you have the most recent version of the CLI.
-- If a page loads as a 404: Make sure you are running in a folder with a valid `docs.json`.
+- Edit or add pages as `.mdx` files with YAML frontmatter (for example, `title` and `description`).
+- Register pages and arrange navigation in `docs.json`.
+- Customize site name, branding, colors, logo, navbar, and footer in `docs.json`.
+- See `AGENTS.md` for style preferences and conventions when working on the docs (including with AI tools).
 
-### Resources
+## Publishing
+
+Changes are deployed through Mintlify. Install the Mintlify GitHub app from your [Mintlify dashboard](https://dashboard.mintlify.com), connect it to this repository, and changes pushed to the default branch are deployed to production automatically.
+
+## License
+
+Released under the [MIT License](LICENSE).
+
+## Resources
+
 - [Mintlify documentation](https://mintlify.com/docs)
+- [Mintlify components](https://mintlify.com/docs/components)
+- [Mintlify settings](https://mintlify.com/docs/organize/settings)
